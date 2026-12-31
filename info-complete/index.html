@@ -20,10 +20,15 @@ h2{color:var(--mare-scuro);margin:2.2rem 0 .8rem;font-size:1.7rem}
 .punto{background:#fff;border-radius:14px;padding:1rem 1.1rem;box-shadow:0 2px 10px rgba(0,0,0,.07)}
 .punto b{color:var(--mare);display:block;font-size:1.25rem}
 ul{padding-left:1.2rem}
-.galleria{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.8rem}
-.galleria figure{margin:0}
-.galleria img{width:100%;height:210px;object-fit:cover;border-radius:12px;cursor:pointer;display:block}
-.galleria figcaption{font-size:.9rem;color:#607d8b;padding:.3rem .1rem}
+.galleria-wrap{position:relative}
+.galleria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:.8rem;padding-bottom:.4rem;scrollbar-width:none}
+.galleria::-webkit-scrollbar{display:none}
+.galleria figure{margin:0;flex:0 0 86%;scroll-snap-align:center}
+@media(min-width:700px){.galleria figure{flex-basis:62%}}
+.galleria img{width:100%;height:min(62vh,480px);object-fit:cover;border-radius:14px;cursor:pointer;display:block}
+.galleria figcaption{font-size:.95rem;color:#607d8b;padding:.35rem .1rem;text-align:center}
+.freccia{position:absolute;top:42%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border:none;border-radius:50%;background:rgba(255,255,255,.92);color:var(--mare-scuro);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.freccia.sinistra{left:.4rem}.freccia.destra{right:.4rem}
 .prezzi{background:#fff;border-radius:14px;padding:1.2rem 1.4rem;box-shadow:0 2px 10px rgba(0,0,0,.07)}
 .prezzi table{width:100%;border-collapse:collapse}
 .prezzi td{padding:.55rem 0;border-bottom:1px solid #eee}
@@ -74,7 +79,7 @@ footer{text-align:center;color:#78909c;padding:2rem 1rem;font-size:.95rem}
 </ul>
 
 <h2>Foto</h2>
-<div class="galleria" id="galleria"></div>
+<div class="galleria-wrap"><button class="freccia sinistra" aria-label="Foto precedente" onclick="scorriFoto(-1)">&#8249;</button><div class="galleria" id="galleria"></div><button class="freccia destra" aria-label="Foto successiva" onclick="scorriFoto(1)">&#8250;</button></div>
 
 <h2>Posizione</h2>
 <ul>
@@ -121,6 +126,7 @@ for(const [file,cap] of foto){
   fig.querySelector("img").onclick=()=>{document.getElementById("lightbox-img").src=file;document.getElementById("lightbox").style.display="flex";};
   g.appendChild(fig);
 }
+function scorriFoto(d){const g=document.getElementById("galleria");g.scrollBy({left:d*g.clientWidth*0.88,behavior:"smooth"});}
 </script>
 </body>
 </html>
